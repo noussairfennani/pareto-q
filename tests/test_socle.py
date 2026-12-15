@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pareto_q import (charger, charger_dat, evaluer, evaluer_objectifs, front_exact,
+from pareto_q import (charger, charger_dat, evaluer, evaluer_objectifs, front_exact, nb_compromis,
                       generer, hypervolume, non_domines, sauvegarder_dat,
                       somme_ponderee, vers_dictionnaire)
 from pareto_q.solveurs import DescenteLocale, SolveurAleatoire
@@ -79,6 +79,7 @@ def test_vers_dictionnaire_meme_energie():
 def test_non_domines():
     F = np.array([[1, 5], [2, 4], [2, 3], [0, 0], [3, 1], [1, 5]])
     assert sorted(map(tuple, F[non_domines(F)])) == [(1, 5), (2, 4), (3, 1)]
+    assert nb_compromis(F) == 3   # le doublon (1, 5) compte une fois
 
 
 def test_front_exact_contre_force_brute():
@@ -105,6 +106,7 @@ def test_solveurs_et_compteur():
     r_alea, r_desc = alea.resoudre(Q, seed=0), desc.resoudre(Q, seed=0)
     desc.resoudre(Q, seed=1)
     assert r_desc.X.shape == (20, 40)
+    assert r_desc.taille == 40
     assert desc.nb_appels == 2 and alea.nb_appels == 1
     assert r_desc.energies.min() < r_alea.energies.min()
 

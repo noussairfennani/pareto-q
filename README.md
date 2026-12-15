@@ -42,7 +42,7 @@ pareto_q/
     modele_solveur.py   modèle à copier pour ajouter un solveur
 scripts/            génération des instances, figures, exemples
 instances/
-  petites/          3 instances n = 18 (dans Git)
+  petites/          4 instances n = 18 (dans Git)
   fronts_exacts/    front exact de chaque petite instance (dans Git)
   moyennes/         1 instance n = 128 (dans Git)
   officielles/      1 instance officielle n = 1000 + front de référence (PAS dans Git : à télécharger)
@@ -87,12 +87,14 @@ print("hypervolume :", hypervolume_normalise(F, ideal, ref))
 - Notre format de travail est un `.npz` simple (`Q1`, `Q2` et les paramètres).
 
 Le jeu est volontairement réduit : le cœur du projet est de tester les solveurs et les méthodes.
+Il fait tout de même varier la taille, la densité et la corrélation, comme prévu au cahier des charges.
 
 | Instance | `n` | `d` | `rho` | Origine | Référence pour la qualité |
 |---|---|---|---|---|---|
 | `mubqp_-0.5_2_18_0.8_0` | 18 | 0.8 | -0.5 | générateur traduit | front exact |
 | `mubqp_0.0_2_18_0.8_0` | 18 | 0.8 | 0 | générateur traduit | front exact |
 | `mubqp_0.5_2_18_0.8_0` | 18 | 0.8 | 0.5 | générateur traduit | front exact |
+| `mubqp_0.0_2_18_0.4_0` | 18 | 0.4 | 0 | générateur traduit | front exact |
 | `mubqp_0.0_2_128_0.8_0` | 128 | 0.8 | 0 | générateur traduit | front de référence à construire |
 | `mubqp_0.0_2_1000_0.8_0` | 1000 | 0.8 | 0 | officielle MOCObench | front de référence officiel |
 

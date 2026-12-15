@@ -1,0 +1,6 @@
+instance,n,d,rho,reference,compromis_reference,hv_reference,compromis_grille_exacte,hv_grille_exacte,compromis_descente_moy,hv_descente_moy,hv_descente_ecart_type,appels,temps_s_moy,graines
+mubqp_-0.5_2_18_0.8_0,18,0.8,-0.5,front exact,36,0.7833,5,0.7227,5.0,0.7227,0.0,11,0.027,10
+mubqp_0.0_2_18_0.4_0,18,0.4,0.0,front exact,15,0.676,4,0.6235,4.0,0.6235,0.0,11,0.028,10
+mubqp_0.0_2_18_0.8_0,18,0.8,0.0,front exact,19,0.7199,7,0.67,7.0,0.67,0.0,11,0.028,10
+mubqp_0.5_2_18_0.8_0,18,0.8,0.5,front exact,13,0.7288,4,0.6471,4.0,0.6471,0.0,11,0.029,10
+mubqp_0.0_2_1000_0.8_0,1000,0.8,0.0,front de référence officiel,7669,0.8247,11,0.7858,10.3,0.7741,0.0032,11,0.705,3

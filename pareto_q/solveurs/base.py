@@ -5,7 +5,8 @@ simulée...) hérite de `Solveur` et implémente UNIQUEMENT `_resoudre`.
 La classe de base s'occupe :
 - de compter les appels (pour comparer les méthodes à budget égal) ;
 - de mesurer le temps ;
-- de recalculer les énergies avec la même formule pour tous les solveurs.
+- de recalculer les énergies avec la même formule pour tous les solveurs ;
+- de noter la taille du problème envoyé au solveur.
 
 Convention : le solveur reçoit une matrice Q à MINIMISER (x^T Q x).
 """
@@ -26,6 +27,8 @@ class Resultat:
     X: np.ndarray          # solutions renvoyées, une par ligne (0/1)
     energies: np.ndarray   # x^T Q x pour chaque solution (à minimiser)
     temps: float           # secondes
+    taille: int            # nombre de variables du problème envoyé au solveur
+                           # (plus grand que n pour l'epsilon-contrainte, à cause des variables d'écart)
 
     @property
     def meilleure(self) -> np.ndarray:
@@ -51,7 +54,8 @@ class Solveur(ABC):
         X = self._resoudre(np.asarray(Q, dtype=float), seed)
         temps = time.perf_counter() - debut
         X = np.atleast_2d(np.asarray(X)).astype(np.int8)
-        return Resultat(X=X, energies=evaluer(Q, X).astype(float), temps=temps)
+        return Resultat(X=X, energies=evaluer(Q, X).astype(float), temps=temps,
+                        taille=int(Q.shape[0]))
 
     def remettre_a_zero(self) -> None:
         self.nb_appels = 0

@@ -4,7 +4,8 @@ Générateur : traduction Python du générateur officiel mubqpGenerator.R
 (Liefooghe et Verel, MOCObench), voir pareto_q/instances.py.
 
 On garde un jeu volontairement réduit (le cœur du projet est de tester les solveurs) :
-- 3 petites instances (n = 18, d = 0.8, rho = -0.5 / 0 / 0.5) avec leur front exact.
+- 4 petites instances (n = 18) avec leur front exact : d = 0.8 et rho = -0.5 / 0 / 0.5,
+  plus une instance d = 0.4, rho = 0 pour voir l'effet de la densité.
   n = 18 fait partie des tailles du script officiel produceAllInstances.py.
 - 1 instance moyenne (n = 128, d = 0.8, rho = 0), taille du script officiel.
 - 1 grande instance : l'instance officielle n = 1000 (d = 0.8, rho = 0) et son front
@@ -27,7 +28,7 @@ sys.path.insert(0, str(RACINE))
 
 from pareto_q import front_exact, generer, sauvegarder  # noqa: E402
 
-PETITES = [(18, 0.8, rho) for rho in (-0.5, 0.0, 0.5)]   # (n, d, rho)
+PETITES = [(18, 0.8, rho) for rho in (-0.5, 0.0, 0.5)] + [(18, 0.4, 0.0)]   # (n, d, rho)
 MOYENNES = [(128, 0.8, 0.0)]
 GRAINE = 0
 

@@ -26,6 +26,11 @@ def non_domines(F: np.ndarray) -> np.ndarray:
     return np.array(garde, dtype=int)
 
 
+def nb_compromis(F: np.ndarray) -> int:
+    """Nombre de compromis trouvés : points non dominés et différents."""
+    return len(non_domines(F))
+
+
 def filtrer_front(X: np.ndarray, F: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Garde seulement les solutions non dominées (et leurs valeurs)."""
     idx = non_domines(F)
