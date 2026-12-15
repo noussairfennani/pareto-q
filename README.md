@@ -25,14 +25,14 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/Mac : source .venv/bin/activate)
 pip install -r requirements.txt
 python -m pytest                # tout doit passer
-python scripts/generer_instances.py   # recrée aussi les grandes instances
+python scripts/telecharger_instances_officielles.py   # grandes instances officielles (~45 Mo)
 ```
 
 ## Organisation du code
 
 ```
 pareto_q/
-  instances.py      générateur mUBQP (n, densité d, corrélation rho, graine)
+  instances.py      générateur mUBQP (traduction du générateur officiel en R), lecture du format .dat
   probleme.py       évaluation de f1, f2 ; somme pondérée ; format dictionnaire
   pareto.py         dominance, filtrage, front exact par énumération (n <= 25)
   hypervolume.py    hypervolume 2D, point de référence, normalisation
@@ -42,9 +42,10 @@ pareto_q/
     modele_solveur.py   modèle à copier pour ajouter un solveur
 scripts/            génération des instances, figures, exemples
 instances/
-  petites/          n = 10, 15, 20 (dans Git)
+  petites/          n = 10, 14, 18 (dans Git)
   fronts_exacts/    front exact de chaque petite instance (dans Git)
-  grandes/          n = 100, 500, 1000 (PAS dans Git : à régénérer)
+  moyennes/         n = 32, 64, 128 (dans Git)
+  officielles/      n = 1000, 2000 + fronts de référence (PAS dans Git : à télécharger)
 resultats/          tableaux et figures produits par les expériences
 tests/              tests automatiques (pytest)
 ```
@@ -56,8 +57,8 @@ from pareto_q import charger, somme_ponderee, evaluer_objectifs, bornes_instance
 from pareto_q.solveurs import DescenteLocale
 import numpy as np
 
-inst = charger("instances/petites/mubqp_n20_d0.8_r0_s1.npz")
-front = np.load("instances/fronts_exacts/mubqp_n20_d0.8_r0_s1_front.npz")
+inst = charger("instances/petites/mubqp_0.0_2_18_0.8_0.npz")
+front = np.load("instances/fronts_exacts/mubqp_0.0_2_18_0.8_0_front.npz")
 ideal, ref = bornes_instance(front["F"])          # une fois par instance
 
 solveur = DescenteLocale(num_reads=20)
@@ -73,12 +74,25 @@ print("hypervolume :", hypervolume_normalise(F, ideal, ref))
 
 ## Jeu d'instances
 
-| | Tailles `n` | Densités `d` | Corrélations `rho` | Graine |
-|---|---|---|---|---|
-| Petites (front exact connu) | 10, 15, 20 | 0.2, 0.8 | -0.5, 0, 0.5 | 1 |
-| Grandes (front de référence) | 100, 500, 1000 | 0.2, 0.8 | -0.5, 0, 0.5 | 1 |
+**Origine.** Les instances suivent le benchmark mUBQP de Liefooghe, Verel et Hao, publié sur
+[MOCObench](https://sourceforge.net/projects/mocobench/) (dossier `trunk/mubqp`).
 
-Nom d'un fichier : `mubqp_n{n}_d{d}_r{rho}_s{graine}.npz`.
+- Le générateur officiel est écrit en R (`mubqpGenerator.R`). Nous l'avons **traduit en Python**
+  (`pareto_q/instances.py`) en gardant le même algorithme : coefficients entiers dans [-100, 100],
+  densité `d`, corrélation `rho` via une copule gaussienne de matrice `2 sin(pi/6 · rho)`.
+  Le générateur aléatoire de Python n'étant pas celui de R, les nombres tirés diffèrent de ceux du
+  script R pour une même graine, mais leur loi est la même.
+- Les grandes instances sont les **instances officielles** publiées, avec les **fronts de référence**
+  du dossier `set/2014_09_LVPH`. Le format officiel `.dat` est lu par `charger_dat`.
+- Notre format de travail est un `.npz` simple (`Q1`, `Q2` et les paramètres).
+
+| | Tailles `n` | Densités `d` | Corrélations `rho` | Origine | Référence pour la qualité |
+|---|---|---|---|---|---|
+| Petites | 10, 14, 18 | 0.4, 0.8 | -0.5, 0, 0.5 | générateur traduit, graine 0 | front exact (énumération) |
+| Moyennes | 32, 64, 128 | 0.4, 0.8 | -0.5, 0, 0.5 | générateur traduit, graine 0 | front de référence à construire |
+| Officielles | 1000, 2000 | 0.8 | -0.5, 0, 0.5 | MOCObench | front de référence officiel |
+
+Nom d'un fichier, comme sur MOCObench : `mubqp_{rho}_{M}_{n}_{d}_{graine}`, avec `M = 2` critères.
 
 ## Règles de travail
 

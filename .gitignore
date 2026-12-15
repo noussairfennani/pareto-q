@@ -6,6 +6,6 @@ venv/
 .vscode/
 .idea/
 
-# Grandes instances : trop lourdes, chacun les régénère avec
-# python scripts/generer_instances.py (graines fixes, résultat identique)
-instances/grandes/
+# Instances officielles (lourdes) : chacun les télécharge avec
+#   python scripts/telecharger_instances_officielles.py  (officielles MOCObench)
+instances/officielles/

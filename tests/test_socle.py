@@ -1,10 +1,12 @@
 import itertools
+from pathlib import Path
 
 import numpy as np
 import pytest
 
-from pareto_q import (evaluer, evaluer_objectifs, front_exact, generer,
-                      hypervolume, non_domines, somme_ponderee, vers_dictionnaire)
+from pareto_q import (charger, charger_dat, evaluer, evaluer_objectifs, front_exact,
+                      generer, hypervolume, non_domines, sauvegarder_dat,
+                      somme_ponderee, vers_dictionnaire)
 from pareto_q.solveurs import DescenteLocale, SolveurAleatoire
 
 
@@ -12,22 +14,43 @@ def toutes(n):
     return np.array(list(itertools.product([0, 1], repeat=n)), dtype=np.int8)
 
 
+DONNEES = Path(__file__).parent / "donnees"
+
+
 def test_generation_reproductible():
     a = generer(30, 0.5, 0.3, seed=4)
     b = generer(30, 0.5, 0.3, seed=4)
     assert np.array_equal(a.Q1, b.Q1) and np.array_equal(a.Q2, b.Q2)
     assert a.Q1.min() >= -100 and a.Q1.max() <= 100
+    assert a.nom == "mubqp_0.3_2_30_0.5_4"   # même convention que MOCObench
 
 
-def test_densite_et_correlation():
-    inst = generer(200, 0.3, 0.8, seed=0)
-    masque = inst.Q1 != 0
-    assert abs(masque.mean() - 0.3) < 0.02
+@pytest.mark.parametrize("rho", [-0.9, -0.5, 0.0, 0.5, 0.9])
+def test_densite_et_correlation(rho):
+    # Grâce à la correction R = 2 sin(pi/6 rho), la corrélation des valeurs
+    # (uniformes sur [-100, 100]) vaut rho.
+    inst = generer(300, 0.4, rho, seed=0)
+    masque = (inst.Q1 != 0) | (inst.Q2 != 0)
+    assert abs(masque.mean() - 0.4) < 0.01
     c = np.corrcoef(inst.Q1[masque], inst.Q2[masque])[0, 1]
-    assert c > 0.6
-    inst_neg = generer(200, 0.3, -0.8, seed=0)
-    m = inst_neg.Q1 != 0
-    assert np.corrcoef(inst_neg.Q1[m], inst_neg.Q2[m])[0, 1] < -0.6
+    assert abs(c - rho) < 0.03
+
+
+def test_lecture_instance_officielle():
+    """Fichier d'exemple publié avec le générateur officiel (MOCObench)."""
+    inst = charger_dat(DONNEES / "instance_officielle_exemple.dat")
+    assert (inst.n, inst.rho, inst.d) == (8, -0.9, 0.8)
+    # Lignes 1 et 2 du fichier : « 67 30 » puis « -92 -73 » = cases (1,1) et (2,1).
+    assert (inst.Q1[0, 0], inst.Q2[0, 0]) == (67, 30)
+    assert (inst.Q1[1, 0], inst.Q2[1, 0]) == (-92, -73)
+
+
+def test_dat_aller_retour(tmp_path):
+    inst = generer(12, 0.8, -0.5, seed=3)
+    chemin = sauvegarder_dat(inst, tmp_path / f"{inst.nom}.dat")
+    relu = charger(chemin)
+    assert np.array_equal(relu.Q1, inst.Q1) and np.array_equal(relu.Q2, inst.Q2)
+    assert (relu.n, relu.d, relu.rho, relu.seed) == (12, 0.8, -0.5, 3)
 
 
 def test_evaluer():

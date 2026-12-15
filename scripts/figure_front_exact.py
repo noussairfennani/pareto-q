@@ -22,7 +22,7 @@ sys.path.insert(0, str(RACINE))
 from pareto_q import (bornes_instance, charger, evaluer_objectifs,  # noqa: E402
                       hypervolume_normalise, non_domines)
 
-NOM = sys.argv[1] if len(sys.argv) > 1 else "mubqp_n20_d0.8_r0_s1"
+NOM = sys.argv[1] if len(sys.argv) > 1 else "mubqp_0.0_2_18_0.8_0"
 
 
 def main():
