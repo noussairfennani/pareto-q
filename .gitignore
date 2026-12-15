@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Grandes instances : trop lourdes, chacun les régénère avec
+# python scripts/generer_instances.py (graines fixes, résultat identique)
+instances/grandes/
