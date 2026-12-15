@@ -25,7 +25,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/Mac : source .venv/bin/activate)
 pip install -r requirements.txt
 python -m pytest                # tout doit passer
-python scripts/telecharger_instances_officielles.py   # grandes instances officielles (~45 Mo)
+python scripts/telecharger_instances_officielles.py   # grande instance officielle (~8 Mo)
 ```
 
 ## Organisation du code
@@ -42,10 +42,10 @@ pareto_q/
     modele_solveur.py   modèle à copier pour ajouter un solveur
 scripts/            génération des instances, figures, exemples
 instances/
-  petites/          n = 10, 14, 18 (dans Git)
+  petites/          3 instances n = 18 (dans Git)
   fronts_exacts/    front exact de chaque petite instance (dans Git)
-  moyennes/         n = 32, 64, 128 (dans Git)
-  officielles/      n = 1000, 2000 + fronts de référence (PAS dans Git : à télécharger)
+  moyennes/         1 instance n = 128 (dans Git)
+  officielles/      1 instance officielle n = 1000 + front de référence (PAS dans Git : à télécharger)
 resultats/          tableaux et figures produits par les expériences
 tests/              tests automatiques (pytest)
 ```
@@ -86,11 +86,15 @@ print("hypervolume :", hypervolume_normalise(F, ideal, ref))
   du dossier `set/2014_09_LVPH`. Le format officiel `.dat` est lu par `charger_dat`.
 - Notre format de travail est un `.npz` simple (`Q1`, `Q2` et les paramètres).
 
-| | Tailles `n` | Densités `d` | Corrélations `rho` | Origine | Référence pour la qualité |
+Le jeu est volontairement réduit : le cœur du projet est de tester les solveurs et les méthodes.
+
+| Instance | `n` | `d` | `rho` | Origine | Référence pour la qualité |
 |---|---|---|---|---|---|
-| Petites | 10, 14, 18 | 0.4, 0.8 | -0.5, 0, 0.5 | générateur traduit, graine 0 | front exact (énumération) |
-| Moyennes | 32, 64, 128 | 0.4, 0.8 | -0.5, 0, 0.5 | générateur traduit, graine 0 | front de référence à construire |
-| Officielles | 1000, 2000 | 0.8 | -0.5, 0, 0.5 | MOCObench | front de référence officiel |
+| `mubqp_-0.5_2_18_0.8_0` | 18 | 0.8 | -0.5 | générateur traduit | front exact |
+| `mubqp_0.0_2_18_0.8_0` | 18 | 0.8 | 0 | générateur traduit | front exact |
+| `mubqp_0.5_2_18_0.8_0` | 18 | 0.8 | 0.5 | générateur traduit | front exact |
+| `mubqp_0.0_2_128_0.8_0` | 128 | 0.8 | 0 | générateur traduit | front de référence à construire |
+| `mubqp_0.0_2_1000_0.8_0` | 1000 | 0.8 | 0 | officielle MOCObench | front de référence officiel |
 
 Nom d'un fichier, comme sur MOCObench : `mubqp_{rho}_{M}_{n}_{d}_{graine}`, avec `M = 2` critères.
 

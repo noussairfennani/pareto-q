@@ -5,7 +5,7 @@ Source : https://sourceforge.net/projects/mocobench/  (Liefooghe, Verel)
 - fronts de référence : trunk/mubqp/set/2014_09_LVPH/mubqp_{rho}_2_{N}_{d}_0.ref
   (une ligne par point : f1 f2)
 
-Les fichiers sont lourds (environ 10 Mo pour n = 1000) : ils ne sont pas mis sur Git,
+Le fichier est lourd (environ 10 Mo pour n = 1000) : il n'est pas mis sur Git,
 chacun lance ce script chez soi. Ils sont convertis en .npz (plus légers et rapides à charger), puis les fichiers bruts sont supprimés.
 
 Usage : python scripts/telecharger_instances_officielles.py
@@ -24,8 +24,8 @@ sys.path.insert(0, str(RACINE))
 from pareto_q import charger_dat, sauvegarder  # noqa: E402
 
 BASE = "https://svn.code.sf.net/p/mocobench/code/trunk/mubqp"
-# Instances choisies : 2 critères, d = 0.8, trois corrélations, deux tailles.
-CHOIX = [(rho, n, 0.8) for n in (1000, 2000) for rho in ("-0.5", "0.0", "0.5")]
+# Instance choisie : 2 critères, n = 1000, d = 0.8, rho = 0. On peut en ajouter ici.
+CHOIX = [("0.0", 1000, 0.8)]
 
 
 def telecharger(url: str, chemin: Path) -> bool:
