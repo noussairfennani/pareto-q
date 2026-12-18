@@ -3,7 +3,7 @@
 Optimisation multi-objectif avec des solveurs QUBO : étude comparative des solveurs et des
 méthodes de scalarisation sur le **mUBQP** à deux critères.
 
-Projet PIC, EIL Côte d'Opale, Ingénieur 3e année Informatique, parcours IA.
+Projet PIC, EIL Côte d'Opale, Ingénieur 3e année Informatique, parcours IA et Data Science.
 Équipe : Noussair Fennani, Ahlam Nouri, Aya Bounoua, Walid Wankida. Encadrant : Arnaud Liefooghe.
 
 ## Le problème
