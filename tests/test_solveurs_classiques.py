@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
 
+pytest.importorskip("dwave.samplers")
+
 from pareto_q.solveurs import RecuitSimule, RechercheTabou
 
 

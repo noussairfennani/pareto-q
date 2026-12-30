@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 from dwave.samplers import TabuSampler
 
 from .base import Solveur

@@ -16,16 +16,24 @@ from pareto_q.solveurs import (
 )
 
 
+# Réglages provisoires, à fixer ensemble pour la comparaison des 6 solveurs.
+# Tabou : timeout en ms par lecture. Le temps du tabou est imposé par ce
+# réglage : 20 ms est le plus petit timeout testé qui atteint la meilleure valeur connue sur n = 1000.
+NUM_SWEEPS_RECUIT = 1000
+TIMEOUT_TABOU_MS = 20
+
+
 def main():
     rapide = "--rapide" in sys.argv
+    sans_1000 = "--sans-1000" in sys.argv
     num_reads = 10 if rapide else 100
     graines = range(1) if rapide else range(10)
 
     solveurs = [
         SolveurAleatoire(num_reads=num_reads),
         DescenteLocale(num_reads=num_reads),
-        RecuitSimule(num_reads=num_reads, num_sweeps=1000),
-        RechercheTabou(num_reads=num_reads, timeout=20)
+        RecuitSimule(num_reads=num_reads, num_sweeps=NUM_SWEEPS_RECUIT),
+        RechercheTabou(num_reads=num_reads, timeout=TIMEOUT_TABOU_MS)
     ]
 
     instances = sorted(
@@ -34,6 +42,14 @@ def main():
     instances += sorted(
         (RACINE / "instances" / "moyennes").glob("*.npz")
     )
+    if not sans_1000 and not rapide:
+        officielle = (RACINE / "instances" / "officielles"
+                      / "mubqp_0.0_2_1000_0.8_0.npz")
+        if officielle.exists():
+            instances.append(officielle)
+        else:
+            print("Instance n=1000 absente : lancer "
+                  "scripts/telecharger_instances_officielles.py")
 
     lignes = []
 
@@ -78,6 +94,9 @@ def main():
                         "solveur": solveur.nom,
                         "graine": graine,
                         "num_reads": num_reads,
+                        "reglages": " ".join(
+                            f"{c}={v}" for c, v in solveur.reglages.items()
+                        ),
                         "meilleure_valeur": meilleure,
                         "optimum": optimum,
                         "ecart": ecart,

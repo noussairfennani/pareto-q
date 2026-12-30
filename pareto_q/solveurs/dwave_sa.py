@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 from dwave.samplers import SimulatedAnnealingSampler
 
 from .base import Solveur
