@@ -1,0 +1,13 @@
+instance,origine,n,solveur,reglages,num_reads,identiques,meilleure_valeur,lectures_a_la_meilleure,temps_s
+mubqp_0.0_2_128_0.8_0,commune,128,descente,{},100,True,29283.0,4,0.045
+mubqp_0.0_2_128_0.8_0,commune,128,recuit_simule,"{""num_sweeps"": 1000}",100,True,29310.0,24,0.381
+mubqp_0.0_2_128_0.8_0,commune,128,recherche_tabou,"{""timeout"": 20}",100,True,29310.0,100,2.115
+mubqp_0.0_2_128_0.8_0,commune,128,recuit_quantique_simule,"{""num_sweeps"": 125, ""trotter"": 8, ""num_threads"": 1}",100,True,29310.0,57,0.506
+mubqp_0.0_2_128_0.8_0,commune,128,bifurcation_simulee,"{""max_steps"": 1000, ""mode"": ""discrete""}",100,True,29310.0,6,0.154
+mubqp_0.0_2_128_0.8_0,commune,128,recherche_tabou,"{""num_restarts"": 0, ""timeout"": 600000}",100,True,29310.0,99,0.611
+mubqp_0.0_2_1000_0.8_1,generee,1000,descente,{},100,True,707228.0,1,0.848
+mubqp_0.0_2_1000_0.8_1,generee,1000,recuit_simule,"{""num_sweeps"": 1000}",100,True,709801.0,3,28.376
+mubqp_0.0_2_1000_0.8_1,generee,1000,recherche_tabou,"{""timeout"": 20}",100,False,709801.0,22,3.59
+mubqp_0.0_2_1000_0.8_1,generee,1000,recuit_quantique_simule,"{""num_sweeps"": 125, ""trotter"": 8, ""num_threads"": 1}",100,True,709801.0,3,11.312
+mubqp_0.0_2_1000_0.8_1,generee,1000,bifurcation_simulee,"{""max_steps"": 1000, ""mode"": ""discrete""}",100,True,708856.0,1,5.218
+mubqp_0.0_2_1000_0.8_1,generee,1000,recherche_tabou,"{""num_restarts"": 0, ""timeout"": 600000}",100,True,709801.0,70,9.809

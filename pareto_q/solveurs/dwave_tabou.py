@@ -1,5 +1,4 @@
 import numpy as np
-from dwave.samplers import TabuSampler
 
 from .base import Solveur
 from ..probleme import vers_dictionnaire
@@ -9,6 +8,9 @@ class RechercheTabou(Solveur):
     nom = "recherche_tabou"
 
     def _resoudre(self, Q, seed):
+        # Import ici : le paquet reste utilisable sans dwave-samplers.
+        from dwave.samplers import TabuSampler
+
         qubo = vers_dictionnaire(Q)
         n = Q.shape[0]
 

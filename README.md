@@ -39,6 +39,8 @@ pareto_q/
   solveurs/
     base.py         interface commune Solveur (compte les appels, mesure le temps)
     simples.py      solveur aléatoire et descente locale (références de base)
+    openjij_sqa.py  recuit quantique simulé (OpenJij)
+    bifurcation.py  bifurcation simulée (simulated-bifurcation, PyTorch)
     modele_solveur.py   modèle à copier pour ajouter un solveur
 scripts/            génération des instances, figures, exemples
 instances/
@@ -46,6 +48,7 @@ instances/
   fronts_exacts/    front exact de chaque petite instance (dans Git)
   moyennes/         1 instance n = 128 (dans Git)
   officielles/      1 instance officielle n = 1000 + front de référence (PAS dans Git : à télécharger)
+notebooks/          essais de la semaine 1 (Colab)
 resultats/          tableaux et figures produits par les expériences
 tests/              tests automatiques (pytest)
 ```

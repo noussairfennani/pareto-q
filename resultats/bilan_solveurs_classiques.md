@@ -8,7 +8,7 @@ tirée du front de référence). Q1 et Q2 sont optimisés séparément. Chaque e
 100 lectures et chaque configuration est répétée avec 10 graines, soit 480 essais.
 
 Le recuit simulé utilise 1 000 balayages et la recherche tabou un timeout de 20 ms par lecture
-(dwave-samplers 1.9.0). Le choix de ces réglages est expliqué dans `reglages_comparatif.md`.
+(dwave-samplers 1.9.0). Le choix de ces réglages est expliqué dans `comparatif_solveurs.md`.
 Script : `scripts/comparer_solveurs_classiques.py` ; résultats :
 `tableaux/solveurs_classiques.csv`. Tous les essais ont tourné seuls sur la même machine.
 

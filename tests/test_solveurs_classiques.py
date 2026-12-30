@@ -15,6 +15,7 @@ Q = np.array([
 
 @pytest.fixture(params=["recuit", "tabou"])
 def solveur(request):
+    pytest.importorskip("dwave.samplers")
     if request.param == "recuit":
         return RecuitSimule(num_reads=10)
 
