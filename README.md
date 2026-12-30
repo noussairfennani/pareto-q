@@ -24,6 +24,7 @@ cd pareto-q
 python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/Mac : source .venv/bin/activate)
 pip install -r requirements.txt
+pip install -r requirements-bifurcation.txt   # facultatif : bifurcation simulée (PyTorch, ~800 Mo)
 python -m pytest                # tout doit passer
 python scripts/telecharger_instances_officielles.py   # grande instance officielle (~8 Mo)
 ```

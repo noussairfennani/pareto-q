@@ -1,0 +1,5 @@
+# Bifurcation simulée : installe PyTorch (environ 800 Mo).
+# Sous Windows, placer l'environnement dans un chemin court (par exemple C:env-pic)
+# ou activer les chemins longs de Windows, sinon l'installation de PyTorch échoue.
+-r requirements.txt
+simulated-bifurcation==2.0.0

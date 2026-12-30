@@ -6,4 +6,5 @@ pytest>=8.0
 # Solveurs (ajoutés par chaque membre quand le solveur est branché)
 dwave-samplers==1.9.0
 openjij==0.13.0
-simulated-bifurcation==2.0.0
+# La bifurcation simulée est à part (PyTorch, environ 800 Mo ; sous Windows, échoue
+# si le chemin du dossier est trop long) : pip install -r requirements-bifurcation.txt
