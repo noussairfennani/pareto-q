@@ -3,7 +3,7 @@ scipy>=1.11
 matplotlib>=3.8
 pytest>=8.0
 
-# Solveurs (ajoutés par chaque membre quand le solveur est branché)
-# dwave-samplers
+# Solveurs (ajout??s par chaque membre quand le solveur est branch??)
+dwave-samplers==1.9.0
 # openjij
 # simulated-bifurcation
