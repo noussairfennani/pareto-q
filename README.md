@@ -39,6 +39,8 @@ pareto_q/
   solveurs/
     base.py         interface commune Solveur (compte les appels, mesure le temps)
     simples.py      solveur aléatoire et descente locale (références de base)
+    openjij_sqa.py  recuit quantique simulé (OpenJij)
+    bifurcation.py  bifurcation simulée (simulated-bifurcation, PyTorch)
     modele_solveur.py   modèle à copier pour ajouter un solveur
 scripts/            génération des instances, figures, exemples
 instances/

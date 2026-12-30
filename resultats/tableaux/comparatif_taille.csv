@@ -1,0 +1,22 @@
+n,solveur,reglages,num_reads,statut,temps_s,memoire_max_mo,meilleure_valeur
+1000,descente,{},10,ok,0.09,216,703903.0
+1000,recuit_simule,"{""num_sweeps"": 1000}",10,ok,4.362,281,709671.0
+1000,recherche_tabou,"{""timeout"": 20}",10,ok,1.203,279,709801.0
+1000,recuit_quantique_simule,"{""num_sweeps"": 125, ""trotter"": 8, ""num_threads"": 1}",10,ok,3.414,364,709678.0
+1000,bifurcation_simulee,"{""max_steps"": 1000, ""mode"": ""discrete""}",10,ok,1.296,710,708219.0
+1000,recherche_tabou,"{""timeout"": 200}",10,ok,3.031,279,709801.0
+1000,recherche_tabou,"{""timeout"": 1000}",10,ok,11.019,279,709801.0
+2000,descente,{},10,ok,0.335,475,1956665.0
+2000,recuit_simule,"{""num_sweeps"": 1000}",10,ok,18.322,792,1966204.0
+2000,recherche_tabou,"{""timeout"": 20}",10,ok,4.251,783,1962293.0
+2000,recuit_quantique_simule,"{""num_sweeps"": 125, ""trotter"": 8, ""num_threads"": 1}",10,ok,13.034,1105,1967166.0
+2000,bifurcation_simulee,"{""max_steps"": 1000, ""mode"": ""discrete""}",10,ok,4.964,849,1958264.0
+2000,recherche_tabou,"{""timeout"": 200}",10,ok,6.15,783,1967934.0
+2000,recherche_tabou,"{""timeout"": 1000}",10,ok,13.974,783,1967934.0
+4000,descente,{},10,ok,1.213,1543,5512946.0
+4000,recuit_simule,"{""num_sweeps"": 1000}",10,ok,71.992,2848,5573892.0
+4000,recherche_tabou,"{""timeout"": 20}",10,ok,20.338,2811,224016.0
+4000,recuit_quantique_simule,"{""num_sweeps"": 125, ""trotter"": 8, ""num_threads"": 1}",10,ok,52.859,3813,5573721.0
+4000,bifurcation_simulee,"{""max_steps"": 1000, ""mode"": ""discrete""}",10,ok,21.997,1543,5554605.0
+4000,recherche_tabou,"{""timeout"": 200}",10,ok,20.205,2811,5571425.0
+4000,recherche_tabou,"{""timeout"": 1000}",10,ok,27.508,2811,5577649.0
