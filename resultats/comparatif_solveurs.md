@@ -22,6 +22,9 @@ python scripts/analyser_solveurs.py                   # synthèses, tests statis
 | Beaucoup de bonnes solutions différentes (n = 1000) | Tabou | `timeout=5` | 89 solutions différentes à moins de 1 %, 2,1 s |
 | Second avis, sans dépendre de l'horloge | SQA | `num_sweeps=125, trotter=8` | meilleure valeur connue dans tous les appels jusqu'à n = 1000 |
 
+Les lignes n = 128 et n = 1000 portent sur Q1 seul (Q1 est le critère le plus difficile à n = 1000) ; le tableau
+suivant fait la moyenne de Q1 et Q2.
+
 La bifurcation simulée n'est pas retenue sur processeur. Elle reste à essayer sur carte graphique.
 
 ## Instances communes
