@@ -3,7 +3,7 @@
 Optimisation multi-objectif avec des solveurs QUBO : étude comparative des solveurs et des
 méthodes de scalarisation sur le **mUBQP** à deux critères.
 
-Projet PIC, EIL Côte d'Opale, Ingénieur 3e année Informatique, parcours IA et Data Science.
+Projet PIC, EIL Côte d'Opale, Ingénieur 3e année Informatique, parcours IA.
 Équipe : Noussair Fennani, Ahlam Nouri, Aya Bounoua, Walid Wankida. Encadrant : Arnaud Liefooghe.
 
 ## Le problème
@@ -48,6 +48,7 @@ instances/
   fronts_exacts/    front exact de chaque petite instance (dans Git)
   moyennes/         1 instance n = 128 (dans Git)
   officielles/      1 instance officielle n = 1000 + front de référence (PAS dans Git : à télécharger)
+notebooks/          essais de la semaine 1 (Colab)
 resultats/          tableaux et figures produits par les expériences
 tests/              tests automatiques (pytest)
 ```

@@ -63,7 +63,7 @@ def test_optimum_petite_instance(solveur):
 
 
 def test_imports_a_la_demande():
-    """Importer le paquet ne doit charger ni openjij, ni torch."""
+    """Importer le paquet ne doit charger aucune bibliothèque de solveur."""
     code = ("import sys, pareto_q.solveurs; "
-            "assert not {'openjij', 'torch', 'simulated_bifurcation'} & set(sys.modules)")
+            "assert not {'dwave.samplers', 'openjij', 'torch', 'simulated_bifurcation'} & set(sys.modules)")
     subprocess.run([sys.executable, "-c", code], cwd=RACINE, check=True)

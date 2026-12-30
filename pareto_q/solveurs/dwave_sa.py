@@ -1,5 +1,4 @@
-﻿import numpy as np
-from dwave.samplers import SimulatedAnnealingSampler
+import numpy as np
 
 from .base import Solveur
 from ..probleme import vers_dictionnaire
@@ -9,6 +8,9 @@ class RecuitSimule(Solveur):
     nom = "recuit_simule"
 
     def _resoudre(self, Q, seed):
+        # Import ici : le paquet reste utilisable sans dwave-samplers.
+        from dwave.samplers import SimulatedAnnealingSampler
+
         qubo = vers_dictionnaire(Q)
         n = Q.shape[0]
 

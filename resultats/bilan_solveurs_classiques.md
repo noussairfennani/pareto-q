@@ -20,6 +20,8 @@ Les deux solveurs D-Wave ont été installés sous Windows avec pip. Leur intég
 
 ## Conclusion
 
-La descente locale constitue une bonne référence pour la suite des expériences. Le recuit simulé est un candidat intéressant lorsque la qualité des solutions est prioritaire. La recherche tabou présente un coût de calcul plus important avec les réglages utilisés.
+La descente locale constitue une bonne référence pour la suite des expériences. Le recuit simulé est un candidat intéressant lorsque la qualité des solutions est prioritaire. La recherche tabou atteint elle aussi l'optimum ou la meilleure valeur connue dans toutes les expériences.
 
-Ces résultats restent limités aux instances et aux paramètres testés. L'optimum de l'instance de taille 128 n'est pas connu et la taille maximale supportée reste à étudier.
+Son temps, environ 2 s par appel, ne vient pas de l'algorithme mais du réglage : `timeout=20` ms par lecture, multiplié par 100 lectures. Il ne permet donc pas de conclure que la recherche tabou est lente. Avec `timeout=1`, un appel sur Q1 à n = 128 prend 0,2 s et atteint toujours la meilleure valeur connue.
+
+Ces résultats restent limités aux instances et aux paramètres testés. L'optimum de l'instance de taille 128 n'est pas connu. Les essais jusqu'à n = 4000 et la comparaison avec les solveurs inspirés du quantique sont dans `comparatif_solveurs.md`.
