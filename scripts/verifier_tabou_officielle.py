@@ -75,6 +75,9 @@ def main():
                 "appel_reussi": bool(valeurs.max() >= references[k]),
                 "lectures_reference": int((valeurs >= references[k]).sum()),
                 "temps_s": round(r.temps, 3),
+                "solutions_differentes": r.nb_differentes,
+                "differentes_a_1pct": int(len(np.unique(
+                    r.X[valeurs >= references[k] - 0.01 * abs(references[k])], axis=0))),
                 "identique_au_premier_appel": identiques,
             })
             print(lignes[-1], flush=True)

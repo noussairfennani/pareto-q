@@ -22,14 +22,19 @@ python scripts/analyser_solveurs.py                   # synthèses, tests statis
 | n = 18 | Descente locale | 100 lectures | optimum dans 80 appels sur 80, en 10 ms |
 | n = 128 | Tabou | `timeout=5` | 99 % des lectures à la meilleure valeur connue, 0,6 s (machine ARM) |
 | n = 1000, le plus rapide | Tabou | `timeout=20` | référence atteinte dans 20 appels sur 20, 6,5 s (officielle) |
-| n = 1000, reproductible | Tabou | `num_restarts=0, timeout=600000` | 10 appels sur 10, 91 % (Q1) et 21 % (Q2) des lectures, 25 à 46 s (officielle, 5 graines) |
+| Étude des méthodes de scalarisation (n ≤ 1000) | SQA | `num_sweeps=125, trotter=8` | 20 appels sur 20, reproductible, 44 bonnes solutions différentes, 14 à 41 s (officielle) |
+| Vérification, reproductible | Tabou | `num_restarts=0, timeout=600000` | 10 appels sur 10, 91 % (Q1) et 21 % (Q2) des lectures, 2 à 5 bonnes solutions différentes, 16 à 30 s (officielle, 5 graines) |
 | n = 2000 | Tabou | `timeout=200` | meilleure valeur trouvée, 6 s (10 lectures, machine ARM) |
 | n = 4000 | Tabou | `timeout=1000` | meilleure valeur trouvée, 28 s (10 lectures, machine ARM) |
 | Beaucoup de bonnes solutions différentes (n = 1000) | Tabou | `timeout=20` | 70 solutions différentes à moins de 1 %, 6,5 s (officielle) |
-| Second avis, sans dépendre de l'horloge | SQA | `num_sweeps=125, trotter=8` | meilleure valeur connue dans tous les appels jusqu'à n = 1000 (officielle), 26 s |
 
-Attention : sur le PC de l'équipe, `timeout=5` n'atteint jamais la référence de l'instance officielle n = 1000
-(2 appels sur 20 : 0 sur 10 pour Q1, 2 sur 10 pour Q2), alors qu'il suffisait sur l'instance générée avec la machine ARM. L'instance
+Choix proposé pour l'étude des méthodes : le SQA, et le tabou reproductible en vérification. Les deux sont
+reproductibles et atteignent la référence à chaque appel sur l'officielle, en des temps proches ; le SQA renvoie
+environ 10 fois plus de bonnes solutions différentes (utile pour l'archive). À valider avec l'encadrant.
+Reproductibilité du SQA sur l'officielle : `tableaux/sqa_reproductibilite_officielle.csv`.
+
+Attention : sur le PC de l'équipe, `timeout=5` n'atteint la référence de l'instance officielle n = 1000 que dans
+5 appels sur 20 (3 pour Q1, 2 pour Q2 ; 2 sur 20 lors d'un premier essai), alors qu'il suffisait sur l'instance générée avec la machine ARM. L'instance
 officielle est plus difficile (avec le même nombre de passages, les lectures réussies tombent de 20 % à 3,6 %
 pour le recuit et de 28 % à 6,7 % pour le SQA) et la machine plus lente. Le `timeout` du tabou est donc à régler
 selon l'instance et la machine ; `num_restarts=0` évite ce problème, au prix d'un temps plus long.
@@ -124,7 +129,7 @@ et dimod. simulated-bifurcation est donc installé à part : `pip install -r req
 - Les temps dépendent de la machine : sur la même instance (n = 128), le recuit et le SQA sont 1,3 à 1,5 fois
   plus lents sur le PC de l'équipe que sur la machine ARM ; le tabou limité en temps dure autant (2,1 s) mais
   cherche moins. À n = 1000, les deux machines n'ont pas mesuré la même instance : l'écart de temps du tabou
-  (6,5 s contre 3,5 s à 20 ms ; 25 à 46 s contre 9,8 s avec `num_restarts=0`) mélange les deux effets.
+  (6,5 s contre 3,5 s à 20 ms ; 16 à 30 s contre 9,8 s avec `num_restarts=0`) mélange les deux effets.
 - Pour n ≥ 64, la référence est la meilleure valeur trouvée, pas un optimum prouvé.
 - Deux matrices par couple taille-densité. Les temps valent pour la machine de mesure indiquée.
 - Les petites instances rho = -0,5 et rho = 0,5 partagent une matrice (Q1 de l'une = Q2 de l'autre) :

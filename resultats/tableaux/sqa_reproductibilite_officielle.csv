@@ -1,0 +1,3 @@
+instance,machine,critere,graine,num_reads,identiques,meilleure_valeur,temps_s
+mubqp_0.0_2_1000_0.8_0,Windows AMD64,Q1,0,100,True,697823.0,14.456
+mubqp_0.0_2_1000_0.8_0,Windows AMD64,Q2,0,100,True,678017.0,14.931
