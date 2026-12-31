@@ -1,0 +1,3 @@
+instance,critere,points_du_front,max_front_mocobench,meilleure_valeur_tabou,egal
+mubqp_0.0_2_1000_0.8_0,Q1,7669,697823.0,697823.0,True
+mubqp_0.0_2_1000_0.8_0,Q2,7669,678017.0,678017.0,True

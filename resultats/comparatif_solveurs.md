@@ -22,15 +22,18 @@ python scripts/analyser_solveurs.py                   # synthèses, tests statis
 | n = 18 | Descente locale | 100 lectures | optimum dans 80 appels sur 80, en 10 ms |
 | n = 128 | Tabou | `timeout=5` | 99 % des lectures à la meilleure valeur connue, 0,6 s (machine ARM) |
 | n = 1000, le plus rapide | Tabou | `timeout=20` | référence atteinte dans 20 appels sur 20, 6,5 s (officielle) |
-| n = 1000, reproductible | Tabou | `num_restarts=0, timeout=600000` | 10 appels sur 10, 91 % (Q1) et 21 % (Q2) des lectures, 30 à 37 s (officielle, 5 graines) |
+| n = 1000, reproductible | Tabou | `num_restarts=0, timeout=600000` | 10 appels sur 10, 91 % (Q1) et 21 % (Q2) des lectures, 25 à 46 s (officielle, 5 graines) |
 | n = 2000 | Tabou | `timeout=200` | meilleure valeur trouvée, 6 s (10 lectures, machine ARM) |
 | n = 4000 | Tabou | `timeout=1000` | meilleure valeur trouvée, 28 s (10 lectures, machine ARM) |
 | Beaucoup de bonnes solutions différentes (n = 1000) | Tabou | `timeout=20` | 70 solutions différentes à moins de 1 %, 6,5 s (officielle) |
 | Second avis, sans dépendre de l'horloge | SQA | `num_sweeps=125, trotter=8` | meilleure valeur connue dans tous les appels jusqu'à n = 1000 (officielle), 26 s |
 
 Attention : sur le PC de l'équipe, `timeout=5` n'atteint jamais la référence de l'instance officielle n = 1000
-(0 appel sur 10, Q1 et Q2), alors qu'il suffisait sur la machine ARM. Le `timeout` du tabou est donc à régler
-sur la machine utilisée ; `num_restarts=0` évite ce problème, au prix d'un temps plus long.
+(2 appels sur 20 : 0 sur 10 pour Q1, 2 sur 10 pour Q2), alors qu'il suffisait sur l'instance générée avec la machine ARM. L'instance
+officielle est plus difficile (avec le même nombre de passages, les lectures réussies tombent de 20 % à 3,6 %
+pour le recuit et de 28 % à 6,7 % pour le SQA) et la machine plus lente. Le `timeout` du tabou est donc à régler
+selon l'instance et la machine ; `num_restarts=0` évite ce problème, au prix d'un temps plus long.
+Mesures : `tableaux/tabou_officielle.csv` (`scripts/verifier_tabou_officielle.py`).
 
 La bifurcation simulée n'est pas retenue sur processeur. Elle reste à essayer sur carte graphique.
 
@@ -118,8 +121,10 @@ et dimod. simulated-bifurcation est donc installé à part : `pip install -r req
 
 - Les expériences *budget* et *taille* portent, pour n = 1000, sur une instance générée et ont été mesurées sur la
   machine ARM. Les expériences communes sont sur l'instance officielle et le PC de l'équipe.
-- Les temps dépendent de la machine : le tabou est environ 2 fois plus lent sur le PC de l'équipe (6,5 s contre
-  3,5 s à 20 ms ; 30 à 37 s contre 9,8 s avec `num_restarts=0`).
+- Les temps dépendent de la machine : sur la même instance (n = 128), le recuit et le SQA sont 1,3 à 1,5 fois
+  plus lents sur le PC de l'équipe que sur la machine ARM ; le tabou limité en temps dure autant (2,1 s) mais
+  cherche moins. À n = 1000, les deux machines n'ont pas mesuré la même instance : l'écart de temps du tabou
+  (6,5 s contre 3,5 s à 20 ms ; 25 à 46 s contre 9,8 s avec `num_restarts=0`) mélange les deux effets.
 - Pour n ≥ 64, la référence est la meilleure valeur trouvée, pas un optimum prouvé.
 - Deux matrices par couple taille-densité. Les temps valent pour la machine de mesure indiquée.
 - Les petites instances rho = -0,5 et rho = 0,5 partagent une matrice (Q1 de l'une = Q2 de l'autre) :
