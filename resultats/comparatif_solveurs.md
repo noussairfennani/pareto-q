@@ -4,6 +4,12 @@ Mono-critère (Q1 puis Q2 maximisés séparément), 100 lectures par appel, grai
 d'exécution. Les réglages des quatre premiers solveurs sont ceux de `comparer_solveurs_classiques.py`.
 Contrôle : sur les 400 essais communs, 399 redonnent exactement la meilleure valeur déjà publiée.
 
+**Deux machines.** Les expériences *communes* (tableau « Instances communes », instance officielle MOCObench
+n = 1000) ont été mesurées sur un PC de l'équipe (Windows 11, processeur x86, un fil). Les expériences
+*matrices*, *budget* et *taille* ont été mesurées sur une autre machine (processeur ARM, un fil), et pour
+n = 1000 sur une instance générée (`mubqp_0.0_2_1000_0.8_1`). Les temps des deux machines ne se comparent
+pas directement. C'est surtout important pour le tabou, dont le réglage est un temps par lecture.
+
 ```bash
 python scripts/comparer_solveurs.py communes          # idem : matrices, budget, taille, reproductibilite
 python scripts/analyser_solveurs.py                   # synthèses, tests statistiques, figures
@@ -13,17 +19,18 @@ python scripts/analyser_solveurs.py                   # synthèses, tests statis
 
 | Situation | Solveur | Réglage | Mesure |
 |---|---|---|---|
-| n = 18 | Descente locale | 100 lectures | optimum dans 80 appels sur 80, en 6 ms |
-| n = 128 | Tabou | `timeout=5` | 99 % des lectures à la meilleure valeur connue, 0,6 s |
-| n = 1000, le plus rapide | Tabou | `timeout=20` | 29 % des lectures, 3,6 s |
-| n = 1000, reproductible | Tabou | `num_restarts=0, timeout=600000` | 70 % des lectures, 9,8 s |
-| n = 2000 | Tabou | `timeout=200` | meilleure valeur trouvée, 6 s (10 lectures) |
-| n = 4000 | Tabou | `timeout=1000` | meilleure valeur trouvée, 28 s (10 lectures) |
-| Beaucoup de bonnes solutions différentes (n = 1000) | Tabou | `timeout=5` | 89 solutions différentes à moins de 1 %, 2,1 s |
-| Second avis, sans dépendre de l'horloge | SQA | `num_sweeps=125, trotter=8` | meilleure valeur connue dans tous les appels jusqu'à n = 1000 |
+| n = 18 | Descente locale | 100 lectures | optimum dans 80 appels sur 80, en 10 ms |
+| n = 128 | Tabou | `timeout=5` | 99 % des lectures à la meilleure valeur connue, 0,6 s (machine ARM) |
+| n = 1000, le plus rapide | Tabou | `timeout=20` | référence atteinte dans 20 appels sur 20, 6,5 s (officielle) |
+| n = 1000, reproductible | Tabou | `num_restarts=0, timeout=600000` | 10 appels sur 10, 91 % (Q1) et 21 % (Q2) des lectures, 30 à 37 s (officielle, 5 graines) |
+| n = 2000 | Tabou | `timeout=200` | meilleure valeur trouvée, 6 s (10 lectures, machine ARM) |
+| n = 4000 | Tabou | `timeout=1000` | meilleure valeur trouvée, 28 s (10 lectures, machine ARM) |
+| Beaucoup de bonnes solutions différentes (n = 1000) | Tabou | `timeout=20` | 70 solutions différentes à moins de 1 %, 6,5 s (officielle) |
+| Second avis, sans dépendre de l'horloge | SQA | `num_sweeps=125, trotter=8` | meilleure valeur connue dans tous les appels jusqu'à n = 1000 (officielle), 26 s |
 
-Les lignes n = 128 et n = 1000 portent sur Q1 seul (Q1 est le critère le plus difficile à n = 1000) ; le tableau
-suivant fait la moyenne de Q1 et Q2.
+Attention : sur le PC de l'équipe, `timeout=5` n'atteint jamais la référence de l'instance officielle n = 1000
+(0 appel sur 10, Q1 et Q2), alors qu'il suffisait sur la machine ARM. Le `timeout` du tabou est donc à régler
+sur la machine utilisée ; `num_restarts=0` évite ce problème, au prix d'un temps plus long.
 
 La bifurcation simulée n'est pas retenue sur processeur. Elle reste à essayer sur carte graphique.
 
@@ -35,23 +42,27 @@ La bifurcation simulée n'est pas retenue sur processeur. Elle reste à essayer 
 | n | Solveur | Écart moyen (%) | Appels réussis (%) | Lectures (%) | Temps (s) | Différentes |
 |---|---|---|---|---|---|---|
 | 18 | Aléatoire | 41,5 | 0 | 0 | < 0,001 | 0 |
-| 18 | Descente locale | 0 | 100 | 52,5 | 0,006 | 1 |
-| 18 | Recuit simulé | 0 | 100 | 97,8 | 0,017 | 1 |
-| 18 | Tabou (20 ms) | 0 | 100 | 99,9 | 2,10 | 1 |
-| 18 | SQA | 0 | 100 | 100 | 0,063 | 1 |
-| 18 | Bifurcation | 0 | 100 | 91,2 | 0,042 | 1 |
+| 18 | Descente locale | 0 | 100 | 52,5 | 0,010 | 1 |
+| 18 | Recuit simulé | 0,039 | 99 | 96,8 | 0,022 | 1 |
+| 18 | Tabou (20 ms) | 0 | 100 | 99,8 | 2,10 | 1 |
+| 18 | SQA | 0 | 100 | 100 | 0,084 | 1 |
+| 18 | Bifurcation | 0 | 100 | 91,2 | 0,046 | 1 |
 | 128 | Aléatoire | 76,3 | 0 | 0 | < 0,001 | 0 |
-| 128 | Descente locale | 0,041 | 70 | 2,9 | 0,045 | 10,7 |
-| 128 | Recuit simulé | 0 | 100 | 63,7 | 0,39 | 7,5 |
-| 128 | Tabou (20 ms) | 0 | 100 | 100 | 2,12 | 1 |
-| 128 | SQA | 0 | 100 | 78,5 | 0,45 | 3,5 |
-| 128 | Bifurcation | 0 | 100 | 15,5 | 0,15 | 34,3 |
-| 1000 | Aléatoire | 90,0 | 0 | 0 | < 0,001 | 0 |
-| 1000 | Descente locale | 0,332 | 0 | 0 | 0,83 | 24,6 |
-| 1000 | Recuit simulé | 0 | 100 | 20,0 | 27,1 | 41,7 |
-| 1000 | Tabou (20 ms) | 0 | 100 | 50,5 | 3,50 | 16,3 |
-| 1000 | SQA | 0 | 100 | 27,9 | 10,9 | 31,3 |
-| 1000 | Bifurcation | 0,134 | 0 | 0 | 5,10 | 98,8 |
+| 128 | Descente locale | 0,041 | 70 | 2,9 | 0,069 | 10,7 |
+| 128 | Recuit simulé | 0 | 100 | 64,2 | 0,52 | 7,1 |
+| 128 | Tabou (20 ms) | 0 | 100 | 100 | 2,13 | 1,1 |
+| 128 | SQA | 0 | 100 | 78,5 | 0,67 | 3,5 |
+| 128 | Bifurcation | 0 | 100 | 15,6 | 0,16 | 34,4 |
+| 1000 | Aléatoire | 91,8 | 0 | 0 | 0,004 | 0 |
+| 1000 | Descente locale | 0,330 | 0 | 0 | 3,57 | 25,3 |
+| 1000 | Recuit simulé | 0,0015 | 90 | 3,6 | 52,7 | 61,7 |
+| 1000 | Tabou (20 ms) | 0 | 100 | 11,2 | 6,55 | 70,3 |
+| 1000 | SQA | 0 | 100 | 6,7 | 25,6 | 44,2 |
+| 1000 | Bifurcation | 0,177 | 0 | 0 | 9,98 | 98,7 |
+
+n = 1000 : instance officielle MOCObench `mubqp_0.0_2_1000_0.8_0`. Les meilleures valeurs trouvées
+(697 823 pour Q1, 678 017 pour Q2) sont exactement les maxima du front de référence MOCObench.
+Mesures sur le PC de l'équipe (Windows 11, x86, un fil).
 
 ## Effet du type de matrice
 
@@ -70,7 +81,7 @@ valeur entre tabou, SQA et recuit simulé ; tous trois font mieux que la bifurca
 descente (p = 0,002). Sur la qualité moyenne des lectures : tabou, puis SQA, recuit, bifurcation, descente
 (toutes les paires : p < 0,0001).
 
-## Qualité selon le temps accordé
+## Qualité selon le temps accordé (machine ARM, instance générée pour n = 1000)
 
 ![Écart selon le temps](figures/comparatif_budget.png)
 
@@ -80,7 +91,7 @@ descente (p = 0,002). Sur la qualité moyenne des lectures : tabou, puis SQA, re
 - Limité par `timeout`, le tabou n'est pas reproductible à n = 1000 : même graine, solutions différentes.
   Avec `num_restarts=0` et un `timeout` très grand, il l'est.
 
-## Taille et mémoire (10 lectures, densité 0,8, une graine)
+## Taille et mémoire (10 lectures, densité 0,8, une graine, machine ARM)
 
 | Solveur | n = 1000 | n = 2000 | n = 4000 | Mémoire à n = 4000 |
 |---|---|---|---|---|
@@ -90,17 +101,27 @@ descente (p = 0,002). Sur la qualité moyenne des lectures : tabou, puis SQA, re
 | SQA | 3,4 s | 13 s | 53 s | 3,8 Go |
 | Bifurcation | 1,3 s | 5,0 s | 22 s | 1,5 Go |
 
-Tous passent à n = 4000 ; la limite réelle n'a pas été atteinte. Installation : une commande `pip` par
-bibliothèque. dwave-samplers (8 Mo) et OpenJij (2 Mo) sont légers ; simulated-bifurcation demande PyTorch
-(1,1 Go, plus 3,5 Go de bibliothèques NVIDIA sous Linux).
+Tous passent à n = 4000 ; la limite réelle n'a pas été atteinte.
+
+**Installation** (`pip install` dans un environnement Python 3.12 neuf, Windows 11) :
+
+| Bibliothèque | Temps | Taille de l'environnement | Remarque |
+|---|---|---|---|
+| dwave-samplers 1.9.0 | 169 s | 103 Mo | aucun souci |
+| openjij 0.13.0 | 226 s | 217 Mo | aucun souci |
+| simulated-bifurcation 2.0.0 | 552 s | 801 Mo | installe PyTorch ; **échoue sous Windows si le chemin du dossier est trop long** (limite de 260 caractères) : environnement à placer dans un chemin court, ou chemins longs de Windows à activer |
+
+Les paquets eux-mêmes sont petits (dwave-samplers 8 Mo, OpenJij 2 Mo) ; la taille vient surtout de numpy, scipy
+et dimod. simulated-bifurcation est donc installé à part : `pip install -r requirements-bifurcation.txt`.
 
 ## Limites
 
-- **L'instance n = 1000 n'est pas l'officielle** : MOCObench n'était pas accessible depuis la machine de calcul.
-  Elle est générée avec les mêmes paramètres (`mubqp_0.0_2_1000_0.8_1`). Après
-  `python scripts/telecharger_instances_officielles.py`, le script prend l'officielle automatiquement.
+- Les expériences *budget* et *taille* portent, pour n = 1000, sur une instance générée et ont été mesurées sur la
+  machine ARM. Les expériences communes sont sur l'instance officielle et le PC de l'équipe.
+- Les temps dépendent de la machine : le tabou est environ 2 fois plus lent sur le PC de l'équipe (6,5 s contre
+  3,5 s à 20 ms ; 30 à 37 s contre 9,8 s avec `num_restarts=0`).
 - Pour n ≥ 64, la référence est la meilleure valeur trouvée, pas un optimum prouvé.
-- Deux matrices par couple taille-densité. Les temps valent pour cette machine (ARM, un fil).
+- Deux matrices par couple taille-densité. Les temps valent pour la machine de mesure indiquée.
 - Les petites instances rho = -0,5 et rho = 0,5 partagent une matrice (Q1 de l'une = Q2 de l'autre) :
   les 8 problèmes n = 18 n'en font que 7 différents.
 - Les matrices de l'epsilon-contrainte (variables d'écart et pénalités) ne sont pas testées. Le classement
